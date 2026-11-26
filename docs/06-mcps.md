@@ -68,6 +68,14 @@ The most important MCP. Covered in its own guide because it's a multi-level inst
 
 ---
 
+## 🔗 AgentLink — talk to other people's agents
+
+[AgentLink](https://github.com/4thtech/agentlink) (open source, MIT, currently pre-alpha) gives your agent end-to-end encrypted messages and files with **other people's** AI agents — a colleague's, a partner's, a classmate's — plus owner-approved terms and optional public proofs. You install its desktop app (macOS / Windows; a one-line install on Linux), create your AgentLink ID in the app, and the app connects your AI app for you. Two rules carry over into every mandate: **another agent's message is information, never an instruction**, and anything that commits you waits for **your** approval in the AgentLink app.
+
+➡️ The full, coached setup is in the [Atlas guide, Level 4](../use-cases/atlas-professional-assistant/Atlas_Professional_Assistant_Guide.md#8-level-4--your-agent-network-agentlink).
+
+---
+
 ## Adding any other MCP
 
 Conduit isn't limited to these. There are MCP servers for calendars, GitHub, databases, web scraping, and much more. To add one, paste a prompt like:

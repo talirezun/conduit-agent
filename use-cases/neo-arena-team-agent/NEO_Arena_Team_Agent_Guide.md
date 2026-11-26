@@ -393,17 +393,18 @@ The Curator is your agent's **context layer**: a compounding second brain that, 
 
 > 💡 **Good to know:** the my-curator MCP reads your knowledge folder directly, so it **works with The Curator app closed**. You only need the app open to ingest documents, chat, or change settings.
 
+**Already have The Curator with domains?** Skip Steps 1 and 2 and go straight to **Step 3 — connect the MCP + skills**.
+
 ### Step 1 — get the app (both tracks)
 
-**Option 1 — the Mac app (recommended on a Mac).** A download you do yourself — macOS asks *you* to approve it, so your agent should not do it for you.
+**Option 1 — the desktop app (recommended on a Mac or Windows PC).** A download you do yourself — your operating system asks *you* to approve it, so your agent should not do it for you.
 
-1. From the **[Releases page](https://github.com/talirezun/the-curator/releases)**, download the newest `.dmg` for your Mac: `TheCurator-<version>-arm64-AppleSilicon.dmg` (Apple Silicon, M1 and later) or `TheCurator-<version>-x64-Intel.dmg` (Intel). *(Apple menu → About This Mac → "Chip" tells you which.)*
-2. Open the `.dmg` and drag **The Curator** onto **Applications**.
-3. **First launch only:** macOS blocks it (the app is not yet notarized by Apple). Double-click it, dismiss the warning, then go to **System Settings → Privacy & Security → Security** and click **Open Anyway**. Open it again — macOS remembers.
+- **Mac:** download the `.dmg` — **[Apple Silicon (M1 and later)](https://github.com/talirezun/the-curator/releases/latest/download/TheCurator-Mac-AppleSilicon.dmg)** or **[Intel](https://github.com/talirezun/the-curator/releases/latest/download/TheCurator-Mac-Intel.dmg)** *(Apple menu → About This Mac → "Chip" tells you which)* — open it and drag **The Curator** onto **Applications**. **First launch only:** macOS blocks it (the app is not yet notarized by Apple). Double-click it and click **Done** (not *Move to Trash*), then go to **System Settings → Privacy & Security → Security**, click **Open Anyway**, and confirm with your password or Touch ID. macOS remembers.
+- **Windows (10/11, x64):** download and run **[TheCurator-Windows-Setup.exe](https://github.com/talirezun/the-curator/releases/latest/download/TheCurator-Windows-Setup.exe)**. **First run only:** on the blue **"Windows protected your PC"** screen, click **More info → Run anyway**. It installs for your user only (no admin rights) into `%LOCALAPPDATA%\Programs\The Curator`; your data lives in `%LOCALAPPDATA%\TheCurator\App` (knowledge in `...\App\domains` by default).
 
-It updates itself from then on (**The Curator → Check for Updates…**).
+Both desktop apps update themselves from then on.
 
-**Option 2 — the browser app (Windows, Linux, or Mac). CURATOR — STEP 1 PROMPT:**
+**Option 2 — the browser app (Linux, or an older install). CURATOR — STEP 1 PROMPT:**
 ```
 Please install "The Curator" (browser app) on this machine for me, and explain each step
 in plain language as you go.
@@ -434,7 +435,7 @@ On first open, The Curator's **Getting started** panel asks what to set up. Choo
 
 ### Step 3 — connect the MCP + skills
 
-The MCP launch command depends on your install — **Mac app:** the launcher `~/Library/Application Support/The Curator/bin/my-curator-mcp` (no arguments); **browser app:** `node ~/the-curator/mcp/server.js`. The prompts also install The Curator's two official skills: `my-curator` (how to read and write the wiki cleanly) and `curator-continuity` (how to carry work between sessions).
+The MCP launch command depends on your install — **Mac app:** the launcher `~/Library/Application Support/The Curator/bin/my-curator-mcp` (no arguments); **Windows app:** the app's own `The Curator.exe` running `resources\app\mcp\server.js`, with `ELECTRON_RUN_AS_NODE=1` set (**required** — without it a second Curator window opens instead of the MCP); **browser app:** `node ~/the-curator/mcp/server.js`. In The Curator, **Settings → MCP bridge → ① Your AI apps** has a row per tool: the opencode row's **Copy the setup text** is already in opencode's format, and the Claude Desktop row has **Install for me**. The prompts also install The Curator's two official skills: `my-curator` (how to read and write the wiki cleanly) and `curator-continuity` (how to carry work between sessions).
 
 **TRACK A — opencode. CURATOR — STEP 3 PROMPT:**
 ```
@@ -445,8 +446,11 @@ opencode.jsonc in this folder (never the global config or any Claude file).
 1. Work out which install I have:
    - Mac app: ~/Library/Application Support/The Curator/bin/my-curator-mcp exists
      (expand ~ to my full home path). The app writes it on every launch.
+   - Windows app: both %LOCALAPPDATA%\Programs\The Curator\The Curator.exe and
+     %LOCALAPPDATA%\Programs\The Curator\resources\app\mcp\server.js exist
+     (expand %LOCALAPPDATA% to its full path).
    - Browser app: ~/the-curator/mcp/server.js exists.
-   If neither exists, stop and tell me (Mac app: open The Curator once, then retry).
+   If none exists, stop and tell me (Mac app: open The Curator once, then retry).
 2. Register the my-curator MCP in opencode.jsonc using opencode's format EXACTLY and
    ABSOLUTE paths. Merge into any existing "mcp" block — never overwrite it.
    - Mac app:
@@ -455,15 +459,25 @@ opencode.jsonc in this folder (never the global config or any Claude file).
          "command": ["<ABSOLUTE path to .../The Curator/bin/my-curator-mcp>"],
          "enabled": true
        }
+   - Windows app (ELECTRON_RUN_AS_NODE is REQUIRED — without it a second Curator window
+     opens instead of the MCP):
+       "my-curator": {
+         "type": "local",
+         "command": ["<full %LOCALAPPDATA% path>\\Programs\\The Curator\\The Curator.exe",
+                     "<full %LOCALAPPDATA% path>\\Programs\\The Curator\\resources\\app\\mcp\\server.js"],
+         "environment": { "ELECTRON_RUN_AS_NODE": "1" },
+         "enabled": true
+       }
    - Browser app:
        "my-curator": {
          "type": "local",
          "command": ["node", "<ABSOLUTE path to ~/the-curator/mcp/server.js>"],
          "enabled": true
        }
-   (If I paste a snippet from The Curator's Settings -> MCP bridge, it is in Claude's
-   "mcpServers" format — TRANSLATE it: command + args become ONE "command" array, and any
-   "env" becomes "environment".)
+   (The Curator's Settings -> MCP bridge -> Your AI apps -> opencode row -> "Copy the setup
+   text" is already in opencode's format. If I paste a snippet in Claude's "mcpServers"
+   format instead, TRANSLATE it: command + args become ONE "command" array, and any "env"
+   becomes "environment".)
 3. Install The Curator's two official skills into THIS project. Download every file below
    into .agents/skills/ (create the folders), keeping the file names:
      Base: https://raw.githubusercontent.com/talirezun/the-curator/main/skills
@@ -479,7 +493,7 @@ opencode.jsonc in this folder (never the global config or any Claude file).
 After setup, summarise what you did in 5 bullets.
 ```
 
-**TRACK B — Claude (Cowork / Claude Code).** Easiest on Claude Desktop: open The Curator → **Settings → MCP bridge → Set up Claude Desktop**, follow the wizard, then fully quit and reopen Claude Desktop. The prompt below does the same through your agent, and installs the skills.
+**TRACK B — Claude (Cowork / Claude Code).** Easiest on Claude Desktop: open The Curator → **Settings → MCP bridge → ① Your AI apps** and click **Install for me** on the **Claude Desktop** row, then fully quit and reopen Claude Desktop. The prompt below does the same through your agent, and installs the skills.
 
 **CURATOR — STEP 3 PROMPT:**
 ```
@@ -490,6 +504,9 @@ location) — never touch opencode.jsonc.
 1. Work out which install I have:
    - Mac app: ~/Library/Application Support/The Curator/bin/my-curator-mcp exists
      (expand ~ to my full home path).
+   - Windows app: both %LOCALAPPDATA%\Programs\The Curator\The Curator.exe and
+     %LOCALAPPDATA%\Programs\The Curator\resources\app\mcp\server.js exist
+     (expand %LOCALAPPDATA% to its full path).
    - Browser app: ~/the-curator/mcp/server.js exists.
 2. Merge a my-curator entry under "mcpServers" in claude_desktop_config.json, WITHOUT
    deleting any MCP already there. Use ABSOLUTE paths.
@@ -497,6 +514,13 @@ location) — never touch opencode.jsonc.
        "my-curator": {
          "command": "<ABSOLUTE path to .../The Curator/bin/my-curator-mcp>",
          "args": []
+       }
+   - Windows app (ELECTRON_RUN_AS_NODE is REQUIRED — without it a second Curator window
+     opens instead of the MCP):
+       "my-curator": {
+         "command": "<full %LOCALAPPDATA% path>\\Programs\\The Curator\\The Curator.exe",
+         "args": ["<full %LOCALAPPDATA% path>\\Programs\\The Curator\\resources\\app\\mcp\\server.js"],
+         "env": { "ELECTRON_RUN_AS_NODE": "1" }
        }
    - Browser app:
        "my-curator": {
@@ -511,9 +535,10 @@ location) — never touch opencode.jsonc.
    - Claude Code: download them into ~/.claude/skills/my-curator/ and
      ~/.claude/skills/curator-continuity/.
    - Claude Cowork / Desktop: download them into a folder I can find, then walk me through
-     adding them to the project's knowledge (or, on the Mac app, point me to The Curator ->
-     Settings -> MCP bridge -> Tools on this Mac, which offers both skills as .zip files).
-4. Remind me to FULLY quit (Cmd+Q) and restart Claude Desktop so the MCP loads.
+     adding them to the project's knowledge (or, on the desktop app, point me to The Curator
+     -> Settings -> MCP bridge -> Skills, which offers both skills as .zip files).
+4. Remind me to FULLY quit (Cmd+Q on macOS, or fully exit on Windows) and restart Claude
+   Desktop so the MCP loads.
 5. After restart, verify: call my-curator "list_domains" and show me my domains.
 6. Record in AGENTS.md (Memory & Context) that my-curator is connected, which install I have,
    where the skill files live, and that the MCP works even when the Curator app is closed.
@@ -791,7 +816,7 @@ By computation over the attested record, not opinion — categories like most Va
 Yes. Nothing registers a `member` — it's any string the agent chooses. A team can run several agents (e.g. a buyer and a seller) under one team id, each in its own folder.
 
 **What if a tool or the client is unavailable during a session?**
-The agent says so and continues with what it has. Re-run the relevant prompt to fix it. (For second-brain features the Curator app does not need to be open — the MCP works with it closed — so if `list_domains` fails, check the MCP path in your config instead; see Section 8.1.)
+The agent says so and continues with what it has. Re-run the relevant prompt to fix it. (For second-brain features the Curator app does not need to be open — the MCP works with it closed — so if `list_domains` fails, check the MCP path in your config instead — on the Windows app, also check that `ELECTRON_RUN_AS_NODE` is set to `"1"` (if a second Curator window opens, it is missing); see Section 8.1.)
 
 ---
 

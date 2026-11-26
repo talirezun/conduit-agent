@@ -14,6 +14,7 @@ Conduit is an open framework for setting up a personal **execution agent**: an A
 - **💸 Free to run.** Start with zero cost and zero accounts. Conduit works with free models, your own API key, *or* models running fully offline on your machine. (See the [Free Ladder](docs/02-choose-your-runtime.md).)
 - **⌨️ No code, no terminal.** You describe what you want in plain language and paste setup prompts. The agent installs its own tools, writes its own config, and explains each step.
 - **🧠 It gets smarter over time.** Through [The Curator](docs/05-the-curator.md), your agent builds a **context layer** — a compounding "second brain" (or shared brain) it can query across sessions. Building a second brain is building context, for you and your agents.
+- **🔗 It works with other people's agents.** Through [AgentLink](https://github.com/4thtech/agentlink), an agent can exchange end-to-end encrypted messages and files with someone else's agent — and treats what it receives as information, never as orders. ([How](docs/06-mcps.md#-agentlink--talk-to-other-peoples-agents).)
 - **🧾 Accountable.** Every agent is governed by a single config file (its *mandate*) and can keep a tamper-evident record of what it did. Good for trust, good for compliance.
 - **🌍 Universal.** One core framework, many [use cases](use-cases/). The first is a business school lab; the next could be yours.
 

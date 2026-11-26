@@ -48,8 +48,10 @@ Installing The Curator has **three distinct levels.** It helps to see them as se
 
 There are two shapes of the same program — pick one:
 
-- **The Mac app** (macOS only) — a `.dmg` from the [Releases page](https://github.com/talirezun/the-curator/releases), for Apple Silicon or Intel. No Node.js needed, and it updates itself. It is not yet notarized by Apple, so the first launch needs one approval from you: **System Settings → Privacy & Security → Open Anyway**. This is the one install you do by hand, because macOS asks *you*. → [Mac app guide](https://github.com/talirezun/the-curator/blob/main/docs/mac-app.md)
-- **The browser app** (Windows, Linux, or Mac) — installed **by prompt**: the agent checks for Node.js (installs it if missing), downloads The Curator, and starts it at `http://localhost:3333`.
+- **The desktop app** (macOS and Windows) — a `.dmg` (Apple Silicon or Intel) or a Windows installer from the [Releases page](https://github.com/talirezun/the-curator/releases). No Node.js needed, and it updates itself. It isn't signed by Apple or Microsoft yet, so the first launch needs one approval from you — macOS: **System Settings → Privacy & Security → Open Anyway**; Windows: **More info → Run anyway**. This is the one install you do by hand, because your computer asks *you*. → [Mac app guide](https://github.com/talirezun/the-curator/blob/main/docs/mac-app.md) · [Windows app guide](https://github.com/talirezun/the-curator/blob/main/docs/windows-app.md)
+- **The browser app** (Linux) — installed **by prompt**: the agent checks for Node.js (installs it if missing), downloads The Curator, and starts it at `http://localhost:3333`.
+
+> Already have The Curator with domains? Skip to Level 3 — the agent connects what you have.
 
 ### Level 2 — First run: your key and your first domain
 
@@ -63,7 +65,7 @@ Now you connect The Curator to your *agent*. This is **Step 3** of the [Install 
 
 1. **Registers the `my-curator` MCP** in the correct config file *and format* —
    - **opencode** → the project-level `opencode.jsonc` in your folder (opencode's `mcp` format)
-   - **Claude Cowork / Code** → `claude_desktop_config.json` (Claude's `mcpServers` format), then **restart Claude Desktop**. (The Curator's own **Settings → MCP bridge → Set up Claude Desktop** wizard can do this for you.)
+   - **Claude Cowork / Code** → `claude_desktop_config.json` (Claude's `mcpServers` format), then **restart Claude Desktop**. (The Curator's own **Settings → MCP bridge → Your AI apps → Claude Desktop → Install for me** can do this for you.)
 2. **Installs The Curator's two official skills** — playbooks that teach the agent the rules: **`my-curator`** (read, write and maintain the wiki without broken links or duplicates) and **`curator-continuity`** (carry working state between sessions, tools and machines). The MCP gives the agent the *tools* (24 of them today); the skills give it the *rules*. opencode loads them from `.agents/skills/` in your folder; Claude Code from `~/.claude/skills/`.
 
 It then records in `AGENTS.md` that the context layer is now available. **The MCP bridge reads your knowledge folder directly, so it works even when the Curator app is closed** — you only need the app open to ingest, chat, or change settings.
@@ -72,7 +74,7 @@ It then records in `AGENTS.md` that the context layer is now available. **The MC
   Level 1              Level 2                  Level 3
 ┌────────────┐     ┌──────────────┐       ┌────────────────────┐
 │ Get the app│ ──▶ │  First run   │  ──▶  │ Connect my-curator │
-│ Mac: .dmg  │     │  key + first │       │ MCP + skills       │
+│ desktop app│     │  key + first │       │ MCP + skills       │
 │ or prompt  │     │  domain (app)│       │  (prompt)          │
 └────────────┘     └──────────────┘       └────────────────────┘
    runs locally      one-time panel          agent can now query
@@ -114,7 +116,7 @@ Beyond the wiki, The Curator can hold **working state** for a piece of work: a *
 |---|---|
 | [The Curator — repository](https://github.com/talirezun/the-curator) | Source, releases, licence (MIT) |
 | [User guide](https://github.com/talirezun/the-curator/blob/main/docs/user-guide.md) | Everything the app does, step by step |
-| [Mac app guide](https://github.com/talirezun/the-curator/blob/main/docs/mac-app.md) | Installing, approving and updating the Mac app |
+| [Mac app guide](https://github.com/talirezun/the-curator/blob/main/docs/mac-app.md) · [Windows app guide](https://github.com/talirezun/the-curator/blob/main/docs/windows-app.md) | Installing, approving and updating the desktop apps |
 | [MCP guide](https://github.com/talirezun/the-curator/blob/main/docs/mcp-user-guide.md) | The 24 MCP tools, the skills, troubleshooting |
 | [Working state](https://github.com/talirezun/the-curator/blob/main/docs/working-state.md) | Projects, handoffs and foundations — context management |
 | [Shared Brain user guide](https://github.com/talirezun/the-curator/blob/main/docs/shared-brain-user-guide.md) | Joining or running a team / class Shared Brain |
